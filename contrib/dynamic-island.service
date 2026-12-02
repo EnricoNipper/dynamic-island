@@ -1,0 +1,18 @@
+# Serviço do systemd do usuário. Instale com:
+#   mkdir -p ~/.config/systemd/user
+#   sed "s#@BIN@#$PWD/target/release/dynamic-island#" contrib/dynamic-island.service \
+#     > ~/.config/systemd/user/dynamic-island.service
+#   systemctl --user daemon-reload && systemctl --user enable --now dynamic-island
+# Os segredos ficam em ~/.config/dynamic-island/.env (lido pela própria ilha).
+[Unit]
+Description=Dynamic Island
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@BIN@
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
