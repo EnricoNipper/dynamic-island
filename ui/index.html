@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Dynamic Island</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="island" class="is-closed">
+    <!-- Fechada: só os olhos (e o Focus, se estiver rodando) -->
+    <div class="closed-layer">
+      <div class="eyes"><i></i><i></i><b class="zzz">z</b></div>
+      <span class="closed-focus mono" hidden></span>
+      <span class="closed-claude mono" hidden><svg viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14M5.2 5.2l9.6 9.6M14.8 5.2 5.2 14.8"/></g></svg><span class="closed-claude-t"></span></span>
+      <span class="closed-timer mono" hidden><svg viewBox="0 0 20 20"><circle cx="10" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5V11l2.2 1.6M8 2.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="closed-timer-t"></span></span>
+      <span class="closed-task mono" hidden><svg viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11V7.5a5 5 0 0 0-5-5zM8 16.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="closed-task-t"></span></span>
+      <span class="closed-break mono" hidden><svg viewBox="0 0 20 20"><circle cx="10" cy="4" r="1.8" fill="currentColor"/><path d="M4 8.5h12M10 8.5v4l-3 5M10 12.5l3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pausa</span>
+      <span class="closed-pc mono" hidden><svg viewBox="0 0 20 20"><path d="M8 3.5a2 2 0 0 1 4 0v8a3.5 3.5 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="14.5" r="1.6" fill="currentColor"/></svg><span class="closed-pc-t"></span></span>
+      <span class="closed-remind mono" hidden><i class="remind-dot"></i><span class="closed-remind-text"></span></span>
+      <span class="closed-gh mono" hidden><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg><span class="closed-gh-n"></span></span>
+      <span class="closed-water mono" hidden><svg viewBox="0 0 20 20"><path d="M10 2.5S4.5 8.6 4.5 12.2a5.5 5.5 0 0 0 11 0C15.5 8.6 10 2.5 10 2.5z" fill="currentColor"/></svg><span class="closed-water-t"></span></span>
+      <span class="closed-unread mono" hidden><svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="closed-unread-n"></span></span>
+      <span class="closed-meet mono" hidden><i class="live-dot"></i><span class="closed-meet-time"></span><svg class="closed-meet-muted" viewBox="0 0 20 20" hidden><path d="M10 2.5a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0V5A2.5 2.5 0 0 0 10 2.5zM5 9.5a5 5 0 0 0 10 0M10 14.5V17M3 3l14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+    </div>
+
+    <!-- Aberta -->
+    <div class="open-layer">
+      <header class="head mono">
+        <span class="head-date"></span>
+        <span class="head-dots"><i></i><i></i></span>
+        <span class="head-right"><span class="head-time"></span><span class="head-more" title="Mais">•••</span></span>
+      </header>
+
+      <main class="pages">
+        <!-- Home: resumo em três cards -->
+        <section class="page" data-page="home">
+          <div class="home">
+            <!-- música: capa de fundo, faixa e play -->
+            <div class="hm-music" data-goto="music" role="button">
+              <div class="hm-art"></div>
+              <div class="hm-music-txt">
+                <div class="hm-track">Nada tocando</div>
+                <div class="hm-artist"></div>
+              </div>
+              <button class="hm-play" data-media="play-pause" title="Tocar/pausar">
+                <svg class="i-play" viewBox="0 0 20 20"><path d="M6 3.5v13L17 10z" fill="currentColor"/></svg>
+                <svg class="i-pause" viewBox="0 0 20 20"><path d="M5.5 3.5h3.5v13H5.5zM11 3.5h3.5v13H11z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <!-- três blocos: uma informação principal e uma secundária em cada -->
+            <div class="hm-tiles">
+              <div class="hm-tile" data-goto="meet" data-kind="meet" role="button">
+                <div class="hm-main"><div class="hm-k mono">AGENDA</div><div class="hm-v">Nada hoje</div></div>
+                <div class="hm-side mono"></div>
+              </div>
+              <div class="hm-tile" data-goto="chat" data-kind="chat" role="button">
+                <div class="hm-main"><div class="hm-k mono">CHAT</div><div class="hm-v">Tudo lido</div></div>
+                <div class="hm-side mono"></div>
+              </div>
+              <div class="hm-tile" data-goto="slack" data-kind="slack" role="button">
+                <div class="hm-main"><div class="hm-k mono">SLACK</div><div class="hm-v">Tudo lido</div></div>
+                <div class="hm-side mono"></div>
+              </div>
+              <div class="hm-tile" data-goto="water" data-kind="water" role="button">
+                <div class="hm-main"><div class="hm-k mono">ÁGUA</div><div class="hm-v">0 de 2,5 L</div></div>
+                <button class="hm-plus" data-ml="250" title="+250 ml">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Claude Code ao vivo (hooks -> socket local) -->
+        <section class="page" data-page="claude">
+          <div class="placeholder claude-empty">
+            <div class="big-eyes"><i></i><i></i></div>
+            <div>
+              <div class="ph-title">Nenhuma sessão do Claude Code</div>
+              <div class="ph-sub">Instale os hooks uma vez com <code>tools/install-claude-hooks.sh</code>. Depois, cada sessão aparece aqui: o pedido, a ferramenta em uso e as fases READ → EDIT → TEST → DONE.</div>
+            </div>
+          </div>
+          <div class="claude-list" hidden></div>
+        </section>
+
+        <!-- Música: Spotify (e outros players) via MPRIS -->
+        <section class="page" data-page="music">
+          <button class="lib-toggle" title="Biblioteca">
+            <svg viewBox="0 0 20 20"><path d="M4 3.5v13M8 3.5v13M12 4l4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button class="dev-toggle" title="Onde tocar">
+            <svg viewBox="0 0 20 20"><rect x="5" y="2.5" width="10" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6" r="1" fill="currentColor"/></svg>
+          </button>
+          <div class="dev-pop" hidden>
+            <div class="apps-title mono">SPOTIFY CONNECT</div>
+            <div class="dev-spotify"></div>
+            <div class="apps-title mono">SAÍDA DO PC</div>
+            <div class="dev-sinks"></div>
+          </div>
+          <div class="lib-page" hidden>
+            <div class="lib-head">
+              <button class="lib-back" title="Voltar ao player">
+                <svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="chat-groups lib-groups"></div>
+            </div>
+            <div class="lib-list"></div>
+            <div class="lib-empty" hidden><div class="lib-msg"></div><button class="pill-btn primary lib-connect" hidden>Conectar Spotify</button></div>
+          </div>
+          <div class="music-page">
+            <div class="music-art"><img alt="" hidden></div>
+            <div class="music-info">
+              <div class="music-title ph-title">Nada tocando</div>
+              <div class="music-artist ph-sub">Abra o Spotify para controlar por aqui.</div>
+              <div class="music-bar" title="Clique para avançar ou voltar">
+                <div class="music-fill"></div>
+              </div>
+              <div class="music-times mono"><span class="music-pos">0:00</span><span class="music-len">0:00</span></div>
+              <div class="music-volume" hidden>
+                <button class="vol-btn" title="Mudo">
+                  <svg viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <div class="vol-bar" title="Volume (arraste ou role)"><div class="vol-fill"></div></div>
+              </div>
+              <div class="music-controls">
+                <button class="mc" data-media="previous" title="Anterior"><svg viewBox="0 0 20 20"><path d="M5 4v12M16 4.5v11L7.5 10z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="mc mc-main" data-media="play-pause" title="Tocar/pausar"><svg class="i-play" viewBox="0 0 20 20"><path d="M6 3.5v13L17 10z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20"><path d="M5.5 3.5h3.5v13H5.5zM11 3.5h3.5v13H11z" fill="currentColor"/></svg></button>
+                <button class="mc" data-media="next" title="Próxima"><svg viewBox="0 0 20 20"><path d="M15 4v12M4 4.5v11L12.5 10z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Meet: call atual (extensão do Chrome) e agenda (Google Calendar) -->
+        <section class="page" data-page="meet">
+          <div class="meet-page">
+            <div class="meet-call">
+              <div class="meet-label mono"><i class="live-dot"></i><span class="meet-phase">FORA DE CALL</span></div>
+              <div class="meet-title">Nenhuma call</div>
+              <div class="meet-sub"></div>
+              <div class="meet-timer mono" hidden>00:00</div>
+              <div class="meet-people" hidden></div>
+              <div class="meet-controls" hidden>
+                <button class="mt-btn" data-meet="mic" title="Microfone">
+                  <svg class="i-on" viewBox="0 0 20 20"><path d="M10 2.5a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0V5A2.5 2.5 0 0 0 10 2.5zM5 9.5a5 5 0 0 0 10 0M10 14.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <svg class="i-off" viewBox="0 0 20 20"><path d="M10 2.5a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0V5A2.5 2.5 0 0 0 10 2.5zM5 9.5a5 5 0 0 0 10 0M10 14.5V17M3 3l14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+                <button class="mt-btn" data-meet="cam" title="Câmera">
+                  <svg class="i-on" viewBox="0 0 20 20"><rect x="2.5" y="5.5" width="10" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 9 17.5 6v8l-5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  <svg class="i-off" viewBox="0 0 20 20"><rect x="2.5" y="5.5" width="10" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 9 17.5 6v8l-5-3M3 3l14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                </button>
+                <button class="mt-btn mt-show" data-meet="show" title="Ir para a aba do Meet">
+                  <svg viewBox="0 0 20 20"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="mt-btn mt-leave" data-meet="leave" title="Sair da call">
+                  <svg viewBox="0 0 20 20"><path d="M2.5 11.5c4.2-4 10.8-4 15 0l-1.8 2.2-3.2-1.2v-2.3a9 9 0 0 0-5 0v2.3l-3.2 1.2z" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <button class="pill-btn meet-open" data-meet="show" hidden>Abrir no Chrome</button>
+            </div>
+            <div class="meet-agenda">
+              <div class="huddles" hidden>
+                <div class="meet-label mono"><i class="live-dot"></i>HUDDLES NO CHAT</div>
+                <div class="huddle-list"></div>
+              </div>
+              <div class="meet-label mono">AGENDA</div>
+              <div class="agenda-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Google Chat (pela extensão do Chrome) e Slack (API): conversas e respostas -->
+        <section class="page" data-page="chat">
+          <div class="chat-page" data-source="chat">
+            <div class="chat-side">
+              <div class="chat-groups"></div>
+              <div class="chat-list"></div>
+            </div>
+            <div class="chat-pane">
+              <div class="chat-head">
+                <span class="chat-name"></span>
+                <button class="chat-app" title="Abrir no Chrome">
+                  <svg viewBox="0 0 20 20"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="chat-msgs"></div>
+              <form class="chat-compose">
+                <input class="chat-input" type="text" maxlength="4000" autocomplete="off" spellcheck="true">
+                <button class="chat-send" type="submit" title="Enviar">
+                  <svg viewBox="0 0 20 20"><path d="M3 10 17 3l-4 14-3-6z" fill="currentColor"/></svg>
+                </button>
+              </form>
+              <div class="chat-empty"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="slack">
+          <div class="chat-page" data-source="slack">
+            <div class="chat-side">
+              <div class="chat-groups"></div>
+              <div class="chat-list"></div>
+            </div>
+            <div class="chat-pane">
+              <div class="chat-head">
+                <span class="chat-name"></span>
+                <button class="chat-app" title="Abrir no app do Slack">
+                  <svg viewBox="0 0 20 20"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="chat-msgs"></div>
+              <form class="chat-compose">
+                <input class="chat-input" type="text" maxlength="4000" autocomplete="off" spellcheck="true">
+                <button class="chat-send" type="submit" title="Enviar">
+                  <svg viewBox="0 0 20 20"><path d="M3 10 17 3l-4 14-3-6z" fill="currentColor"/></svg>
+                </button>
+              </form>
+              <div class="chat-empty"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GitHub: e-mails não lidos dos marcadores do Gmail -->
+        <section class="page" data-page="github">
+          <div class="gh-page">
+            <div class="chat-groups gh-groups"></div>
+            <div class="gh-list"></div>
+            <div class="gh-empty" hidden></div>
+          </div>
+        </section>
+
+        <!-- Água: meta do dia -->
+        <section class="page" data-page="water">
+          <div class="water-page">
+            <div class="water-ring">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-exp" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="ring-txt"><div class="ring-big mono">0 L</div><div class="ring-sub">de 2,5 L</div></div>
+            </div>
+            <div class="water-side">
+              <div class="water-status">No ritmo</div>
+              <div class="water-rate mono"></div>
+              <div class="water-sub"></div>
+              <div class="water-add">
+                <button class="w-btn" data-ml="250"><svg viewBox="0 0 20 20"><path d="M5 3h10l-1.3 14H6.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 8h8.8" stroke="currentColor" stroke-width="1.6"/></svg><span>Copo<b>250 ml</b></span></button>
+                <button class="w-btn" data-ml="500"><svg viewBox="0 0 20 20"><path d="M8 2h4v2.5l1.5 2V17a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V6.5L8 4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Garrafa<b>500 ml</b></span></button>
+              </div>
+              <div class="water-foot">
+                <button class="w-undo">Desfazer</button>
+                <span class="w-goal">Meta <button class="w-step" data-step="-250">−</button><b class="w-goal-v mono">2,5 L</b><button class="w-step" data-step="250">+</button></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Focus: Pomodoro -->
+        <section class="page" data-page="focus">
+          <div class="focus-page">
+            <div class="focus-top">
+              <div>
+                <div class="focus-huge mono focus-time">25:00</div>
+                <div class="focus-ends"></div>
+              </div>
+              <div class="focus-actions">
+                <button class="pill-btn focus-reset" hidden>Zerar</button>
+                <button class="pill-btn primary focus-start">Iniciar</button>
+              </div>
+            </div>
+            <!-- timers com nome: correm ao lado da cápsula -->
+            <div class="timers">
+              <form class="timer-form">
+                <input class="timer-name" type="text" maxlength="40" autocomplete="off" placeholder="Timer (ex.: pizza)">
+                <input class="timer-min mono" type="number" min="1" max="1440" value="10" title="Minutos">
+                <span class="timer-unit mono">min</span>
+                <button class="chat-send" type="submit" title="Começar timer">
+                  <svg viewBox="0 0 20 20"><path d="M6 3.5v13L17 10z" fill="currentColor"/></svg>
+                </button>
+              </form>
+              <div class="timer-list"></div>
+            </div>
+            <div class="ruler" title="Arraste para escolher os minutos">
+              <div class="ruler-ticks"></div>
+              <div class="ruler-marker"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tarefas e lembretes; hábitos do dia e pausa -->
+        <section class="page" data-page="tasks">
+          <div class="tasks-page">
+            <div class="tasks-main">
+              <form class="task-form">
+                <button type="button" class="task-prio-btn" data-prio="0" title="Prioridade (clique para trocar)"></button>
+                <input class="task-input" type="text" maxlength="300" autocomplete="off" spellcheck="true"
+                       placeholder="Nova tarefa · ex.: ligar em 30 min, às 15h, amanhã 9h">
+                <button class="chat-send" type="submit" title="Adicionar">
+                  <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+              </form>
+              <div class="task-hint mono"></div>
+              <div class="task-list"></div>
+            </div>
+            <div class="tasks-side">
+              <div class="meet-label mono">HOJE</div>
+              <div class="habit-list"></div>
+              <div class="break-box">
+                <div class="break-t"></div>
+                <div class="break-sub mono"></div>
+                <button class="pill-btn break-done">Fiz uma pausa</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Copiados, textos rápidos e notas -->
+        <section class="page" data-page="notes">
+          <div class="notes-page">
+            <div class="clip-col">
+              <div class="col-head"><span class="meet-label mono">COPIADOS</span><button class="col-act clip-clear">Limpar</button></div>
+              <div class="snip-list"></div>
+              <div class="clip-list"></div>
+            </div>
+            <div class="note-col">
+              <div class="col-head"><span class="meet-label mono note-label">NOTAS</span><button class="col-act note-cancel" hidden>Cancelar</button></div>
+              <form class="note-form">
+                <textarea class="note-input" maxlength="5000" spellcheck="true" rows="2"
+                          placeholder="Anote algo · Enter salva, Shift+Enter quebra a linha"></textarea>
+              </form>
+              <div class="note-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Como está o PC -->
+        <section class="page" data-page="pc">
+          <div class="pc-page">
+            <div class="pc-meters">
+              <div class="pc-m" data-m="cpu"><div class="pc-k mono">CPU</div><div class="pc-v mono">–</div><div class="pc-bar"><i></i></div></div>
+              <div class="pc-m" data-m="mem"><div class="pc-k mono">MEMÓRIA</div><div class="pc-v mono">–</div><div class="pc-bar"><i></i></div></div>
+              <div class="pc-m" data-m="temp"><div class="pc-k mono">TEMPERATURA</div><div class="pc-v mono">–</div><div class="pc-bar"><i></i></div></div>
+              <div class="pc-m" data-m="bat"><div class="pc-k mono">BATERIA</div><div class="pc-v mono">–</div><div class="pc-bar"><i></i></div></div>
+              <div class="pc-m" data-m="disk"><div class="pc-k mono">DISCO</div><div class="pc-v mono">–</div><div class="pc-bar"><i></i></div></div>
+            </div>
+            <div class="pc-top">
+              <div class="meet-label mono">PESANDO AGORA</div>
+              <div class="pc-procs"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabs">
+        <button class="tab-side apps-btn" data-tip="Apps">+</button>
+        <div class="tab-list"></div>
+        <span class="tab-side"></span>
+      </nav>
+      <div class="tooltip" hidden></div>
+      <!-- apps em segundo plano: abrir a janela ou encerrar -->
+      <div class="apps-pop" hidden>
+        <div class="apps-title mono">APPS EM SEGUNDO PLANO</div>
+        <div class="apps-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="island.js"></script>
+</body>
+</html>
