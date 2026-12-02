@@ -1,0 +1,12 @@
+/target
+
+# segredos e configs locais (use .env.example e config.example.json)
+.env
+.env.*
+!.env.example
+config.json
+spotify-token.json
+*.bak-island-*
+
+# vídeo e prints de terceiros (TwoCode): só para consulta local
+/docs/referencias/

@@ -1,0 +1,31 @@
+[package]
+name = "dynamic-island"
+version = "0.1.0"
+edition = "2021"
+description = "Ilha dinâmica para Linux (Wayland / COSMIC), inspirada no TwoCode"
+publish = false
+
+[dependencies]
+# Janela GTK3 presa no topo da tela via wlr-layer-shell (suportado pelo cosmic-comp).
+gtk = "0.18"
+# v0_6: is_supported() e set_keyboard_mode(); o sistema tem libgtk-layer-shell 0.8.2.
+gtk-layer-shell = { version = "0.8", features = ["v0_6"] }
+# WebView (WebKitGTK) onde a interface é desenhada em HTML/CSS/Canvas.
+wry = "0.57"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = "3.5.2"
+rrule = "0.14.0"
+chrono = "0.4.45"
+tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"] }
+sha2 = "0.11.1"
+# Conexão Wayland própria (thread): janelas em tela cheia (protocolo do COSMIC) e inatividade.
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+cosmic-protocols = { version = "0.2", default-features = false, features = ["client"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
