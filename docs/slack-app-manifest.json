@@ -1,0 +1,25 @@
+{
+  "display_information": {
+    "name": "Dynamic Island",
+    "description": "Mostra suas conversas do Slack na Dynamic Island e responde por ela.",
+    "background_color": "#1d1b20"
+  },
+  "oauth_config": {
+    "scopes": {
+      "user": [
+        "channels:history", "groups:history", "im:history", "mpim:history",
+        "channels:read", "groups:read", "im:read", "mpim:read",
+        "channels:write", "groups:write", "im:write", "mpim:write",
+        "users:read", "search:read", "chat:write"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "user_events": ["message.im", "message.mpim", "message.groups", "message.channels"]
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}

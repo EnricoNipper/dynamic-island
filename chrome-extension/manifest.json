@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Dynamic Island: Meet e Chat",
+  "version": "0.6.0",
+  "description": "Mostra a call do Google Meet e as conversas do Google Chat na Dynamic Island, com controles e respostas.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmg/U7G03unw88s/ej24WB1I5tWeua4HQ78wFAfqMr6g5C8/Hbl0p5Oel1toBAbq9NXcbMrrpOYWfBIDZoJnBeX2vApmSllpxYozo09pOS/ci71D1sOINltYEDb5MNVWvItMEHgNNjjEVGL+8e+GBxcnX+OuEPoqhv6ptgTlKiehry3BNYtYKpZQU/+h3vLTILu9+sz+rnn808l+SnQGwrHaQAhOXKaJfdFbw1EgIoxBDsSWmobWgvzi5vMBvFNJt/Nh1V5niuQ7i00ypZUIQG7ixALFS7Vm/KB7pDqb3YuXxsPvCgfTLUc+gQv2S+hUY39eOpl4Myt+dcrp6cOtbCwIDAQAB",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://chat.google.com/*"
+      ],
+      "js": [
+        "chat.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "tabs",
+    "scripting",
+    "background",
+    "offscreen",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47823/*",
+    "https://meet.google.com/*",
+    "https://mail.google.com/*",
+    "https://chat.google.com/*"
+  ]
+}
